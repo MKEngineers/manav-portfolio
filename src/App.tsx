@@ -10,6 +10,11 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
+const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
+const EMAIL_RECIPIENT = 'kankotiyamanav6000@gmail.com';
+
 // Navigation Component
 function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -293,8 +298,8 @@ function AboutSection() {
               {/* Image Container */}
               <div className="relative rounded-2xl overflow-hidden border border-white/10 group">
                 <img
-                  src="/about-portrait.jpg"
-                  alt="Alex - Video Editor"
+                  src="/man.jpg"
+                  alt="Manav Kankotiya - Video Editor"
                   className="w-full aspect-[3/4] object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 {/* Overlay */}
@@ -302,12 +307,6 @@ function AboutSection() {
               </div>
 
               {/* Floating Badge */}
-              <div className="absolute -bottom-6 -right-6 bg-gradient-to-r from-[#0082f3] to-[#7e6ee3] rounded-xl p-4 shadow-2xl">
-                <div className="text-center">
-                  <div className="text-3xl font-['Bebas_Neue'] text-white">8+</div>
-                  <div className="text-xs text-white/80">Years Exp.</div>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -1058,16 +1057,44 @@ function ContactSection() {
     return () => observer.disconnect();
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    const templateParams = {
+      from_name: formData.name,
+      from_email: formData.email,
+      project_type: formData.projectType,
+      message: formData.message,
+      to_email: EMAIL_RECIPIENT,
+    };
+
+    try {
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          service_id: EMAILJS_SERVICE_ID,
+          template_id: EMAILJS_TEMPLATE_ID,
+          user_id: EMAILJS_PUBLIC_KEY,
+          template_params: templateParams,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`EmailJS error: ${response.status}`);
+      }
+
       setIsSubmitted(true);
       setFormData({ name: '', email: '', projectType: '', message: '' });
-    }, 1500);
+    } catch (error) {
+      console.error('Email send failed:', error);
+      alert('Unable to send message right now. Please try again later.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const contactInfo = [
