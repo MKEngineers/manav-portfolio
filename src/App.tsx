@@ -1306,7 +1306,7 @@ function Footer() {
               <Film className="w-5 h-5 text-white" />
             </div>
             <span className="font-['Bebas_Neue'] text-2xl tracking-wider text-white">
-              ALEX<span className="text-[#0082f3]">.EDIT</span>
+              MANAV<span className="text-[#0082f3]">.KANKOTIYA</span>
             </span>
           </a>
 
@@ -1340,7 +1340,7 @@ function Footer() {
         {/* Copyright */}
         <div className="mt-8 pt-8 border-t border-white/5 text-center">
           <p className="text-white/40 text-sm">
-            © {new Date().getFullYear()} Alex Edit. All rights reserved.
+            © {new Date().getFullYear()} Manav Kankotiya. All rights reserved.
           </p>
         </div>
       </div>
