@@ -48,7 +48,7 @@ function Navigation() {
               <Film className="w-5 h-5 text-white" />
             </div>
             <span className="font-['Bebas_Neue'] text-2xl tracking-wider text-white">
-              ALEX<span className="text-[#0082f3]">.EDIT</span>
+              MANAV<span className="text-[#0082f3]">.KANKOTIYA</span>
             </span>
           </a>
 
@@ -1071,8 +1071,8 @@ function ContactSection() {
   };
 
   const contactInfo = [
-    { icon: Mail, label: 'Email', value: 'kankotiyamanav6000@gmail.com', href: 'kankotiyamanav6000@gmail.com' },
-    { icon: Phone, label: 'Phone', value: '+91 9033776000', href: '+91 9033776000' },
+    { icon: Mail, label: 'Email', value: 'kankotiyamanav6000@gmail.com', href: 'mailto:kankotiyamanav6000@gmail.com' },
+    { icon: Phone, label: 'Phone', value: '+91 9033776000', href: 'tel:+919033776000' },
     { icon: MapPin, label: 'Location', value: 'India', href: '#' },
   ];
 
@@ -1247,7 +1247,7 @@ function ContactSection() {
 
             {/* WhatsApp CTA */}
             <a
-              href="https://wa.me/15551234567"
+              href="https://wa.me/919033776000"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-green-600/20 to-green-500/20 border border-green-500/30 hover:border-green-500/50 transition-colors"
